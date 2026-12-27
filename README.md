@@ -16,7 +16,6 @@ Todos os dados são fictícios e ficam em [`dados`](dados).
 | [`python-sql`](python-sql) | Banco SQLite, consultas SQL e testes automáticos | Pronto |
 | [`power-bi`](power-bi) | Painel que lê uma planilha do Excel, com modelo, medidas DAX e filtros | Montado, falta conferir no Power BI Desktop |
 | [`power-platform`](power-platform) | Aplicativo de celular com cinco telas no Power Apps | Telas e fórmulas prontas, falta montar no Studio |
-| [`relatorio-semanal`](relatorio-semanal) | Gera o Excel e o e-mail do relatório de checklists, com comparação semanal | Pronto |
 | [`salesforce`](salesforce) | Objeto, campos, regra de validação, Flow, permissões e relatórios | Funcionando em um Playground com cinco pedidos e [dois relatórios](salesforce#relatórios), falta carregar todos os dados |
 | [`engenharia-de-prompt`](engenharia-de-prompt) | Prompt com critérios de aceite, casos de teste e avaliador | Base pronta, faltam os resultados dos testes |
 
@@ -27,9 +26,11 @@ Todos os dados são fictícios e ficam em [`dados`](dados).
 - Está **atrasado** o pedido não entregue com data de entrega anterior à data de referência.
 - A data de referência dos dados é **27/12/2026**.
 
-Estas regras valem para os projetos de pedidos. O relatório semanal e o aplicativo usam dados próprios. Nas demais ferramentas, com os 60 pedidos carregados, o resultado esperado é o mesmo: **R$ 18.825 faturados** e **2 pedidos atrasados**.
+Estas regras valem para os projetos de pedidos. O aplicativo usa uma amostra. Nas demais ferramentas, com os 60 pedidos carregados, o resultado esperado é o mesmo: **R$ 18.825 faturados** e **2 pedidos atrasados**.
 
 Para entender como cada parte funciona, leia o [guia de estudo](GUIA.md).
+
+Veja também: [gestão de manutenção](https://github.com/LeoFagundes07/gestao-de-manutencao), com painel, aplicativo e relatório semanal.
 
 ## Sobre o desenvolvimento
 

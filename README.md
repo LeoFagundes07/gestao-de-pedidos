@@ -16,7 +16,7 @@ Todos os dados são fictícios e ficam em [`dados`](dados).
 | [`python-sql`](python-sql) | Banco SQLite, consultas SQL e testes automáticos | Pronto |
 | [`power-bi`](power-bi) | Painel que lê uma planilha do Excel, com modelo, medidas DAX e filtros | Montado, falta conferir no Power BI Desktop |
 | [`power-platform`](power-platform) | Aplicativo de celular com cinco telas no Power Apps | Telas e fórmulas prontas, falta montar no Studio |
-| [`salesforce`](salesforce) | Objeto, campos, regra de validação, Flow, permissões e relatórios | Funcionando em um Playground com cinco pedidos e [dois relatórios](salesforce#relatórios), falta carregar todos os dados |
+| [`salesforce`](salesforce) | Objeto, campos, regra de validação, Flow, permissões, relatórios e painel | Funcionando em um Playground com os 60 pedidos, [dois relatórios e um painel](salesforce#painel-e-relatórios) |
 | [`engenharia-de-prompt`](engenharia-de-prompt) | Prompt com critérios de aceite, casos de teste e avaliador | Base pronta, faltam os resultados dos testes |
 
 ## Regras de negócio

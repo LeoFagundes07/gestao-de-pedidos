@@ -26,3 +26,22 @@ SELECT status, COUNT(*) AS pedidos, SUM(valor) AS total
 FROM pedidos
 GROUP BY status
 ORDER BY total DESC;
+
+-- nome: ticket_medio_por_categoria
+SELECT categoria, COUNT(*) AS pedidos, ROUND(AVG(valor), 2) AS ticket_medio
+FROM pedidos
+WHERE status = 'Entregue'
+GROUP BY categoria
+ORDER BY ticket_medio DESC;
+
+-- nome: comparacao_mensal
+WITH meses AS (
+    SELECT substr(data_entrega, 1, 7) AS mes, SUM(valor) AS total
+    FROM pedidos
+    WHERE status = 'Entregue'
+    GROUP BY mes
+)
+SELECT mes, total,
+       ROUND(100.0 * (total - LAG(total) OVER (ORDER BY mes)) / LAG(total) OVER (ORDER BY mes), 1) AS variacao
+FROM meses
+ORDER BY mes;

@@ -45,3 +45,11 @@ def test_total_por_mes_bate_com_total_por_cliente():
 
 def test_formato_em_reais():
     assert reais(1234.5) == "R$ 1.234,50"
+
+
+def test_variacao_compara_com_o_mes_anterior():
+    banco = criar_banco(CLIENTES, [
+        pedido("A", 1, 100, "2026-10-05", "Entregue"),
+        pedido("B", 1, 150, "2026-11-05", "Entregue"),
+    ])
+    assert [l["variacao"] for l in consultar(banco, "comparacao_mensal")] == [None, 50.0]

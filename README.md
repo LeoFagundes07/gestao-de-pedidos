@@ -16,8 +16,8 @@ Todos os dados são fictícios e ficam em [`dados`](dados).
 | [`python-sql`](python-sql) | Banco SQLite, consultas SQL e testes automáticos | Pronto |
 | [`power-bi`](power-bi) | Consultas Power Query, modelo e medidas DAX | Base pronta, falta montar o relatório |
 | [`power-platform`](power-platform) | Lista do SharePoint, fórmulas do Power Apps e fluxo | Projeto desenhado, falta montar o aplicativo |
-| [`salesforce`](salesforce) | Objeto, campos, regra de validação e permissões | Base pronta, falta publicar em um ambiente de testes |
-| [`engenharia-de-prompt`](engenharia-de-prompt) | Prompts com critérios de aceite e casos de teste | Base pronta, faltam os resultados dos testes |
+| [`salesforce`](salesforce) | Objeto, campos, regra de validação, Flow e permissões | Base pronta, falta publicar em um ambiente de testes |
+| [`engenharia-de-prompt`](engenharia-de-prompt) | Prompt com critérios de aceite, casos de teste e avaliador | Base pronta, faltam os resultados dos testes |
 
 ## Regras de negócio
 
@@ -27,6 +27,8 @@ Todos os dados são fictícios e ficam em [`dados`](dados).
 - A data de referência dos dados é **27/12/2026**.
 
 Estas regras valem em todas as pastas. Por isso, os resultados podem ser comparados: **R$ 18.825 faturados** e **2 pedidos atrasados**.
+
+Para entender como cada parte funciona, leia o [guia de estudo](GUIA.md).
 
 ## Sobre o desenvolvimento
 

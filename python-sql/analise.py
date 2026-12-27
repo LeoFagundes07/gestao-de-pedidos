@@ -63,9 +63,13 @@ def main():
     print("Faturamento por cliente")
     for linha in consultar(banco, "faturamento_por_cliente"):
         print(f"  {linha['cliente']:<24}{linha['pedidos']:>3} pedidos  {reais(linha['total']):>14}")
-    print("\nFaturamento por mês")
-    for linha in consultar(banco, "faturamento_por_mes"):
-        print(f"  {linha['mes']}  {reais(linha['total']):>14}")
+    print("\nFaturamento por mês e variação sobre o mês anterior")
+    for linha in consultar(banco, "comparacao_mensal"):
+        variacao = "" if linha["variacao"] is None else f"{linha['variacao']:+.1f}%".replace(".", ",")
+        print(f"  {linha['mes']}  {reais(linha['total']):>14}  {variacao:>8}")
+    print("\nTicket médio por categoria")
+    for linha in consultar(banco, "ticket_medio_por_categoria"):
+        print(f"  {linha['categoria']:<10}{reais(linha['ticket_medio']):>14}")
     print(f"\nPedidos atrasados em {POSICAO}")
     for linha in consultar(banco, "pedidos_atrasados"):
         print(f"  {linha['pedido']}  {linha['cliente']:<24}{linha['status']:<13}{linha['dias_atraso']:>3} dias")

@@ -7,6 +7,7 @@ Controle de pedidos com cliente, prazo, valor e status, ligado ao objeto padrão
 - Objeto **Pedido 3D**, com numeração automática
 - Campos Cliente, Descrição, Valor, Data de entrega, Status e a fórmula **Atrasado**
 - Regra de validação: não aceita **Entregue** sem valor
+- Flow que cria uma tarefa para avisar o cliente quando o pedido fica **Pronto**
 - Conjunto de permissões **Gestão de Pedidos**, sem permissão para excluir
 - Dados fictícios para importação, em `dados`
 
@@ -26,7 +27,6 @@ Depois importe `contas.csv` e, em seguida, `pedidos_3d.csv`, usando o nome da co
 
 ## Próximos passos
 
-- [ ] Publicar no ambiente de testes e conferir a regra de validação
-- [ ] Flow: quando o pedido ficar **Pronto**, criar uma tarefa para avisar o cliente
+- [ ] Publicar no ambiente de testes e conferir a regra de validação e o Flow
 - [ ] Relatórios: faturamento por cliente e pedidos atrasados
 - [ ] Painel com os relatórios e telas nesta pasta

@@ -13,12 +13,11 @@ pip install pytest
 pytest
 ```
 
-- `consultas.sql`: as quatro consultas, com `JOIN`, agrupamento e cálculo de dias de atraso
+- `consultas.sql`: seis consultas, com `JOIN`, agrupamento, dias de atraso e comparação entre meses
 - `analise.py`: cria as tabelas, carrega os dados e mostra o resultado
 - `test_analise.py`: confere as regras de negócio, como não contar orçamento no faturamento
 
 ## Próximos passos
 
-- [ ] Comparar o faturamento de cada mês com o anterior
-- [ ] Calcular o ticket médio por categoria
+- [ ] Permitir escolher a data de referência ao rodar
 - [ ] Exportar o resultado para Excel

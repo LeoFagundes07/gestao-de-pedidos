@@ -1,0 +1,240 @@
+Screens:
+  Tela Atualizar:
+    Properties:
+      Fill: =RGBA(238, 242, 247, 1)
+    Children:
+    - atu_topo:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =0
+          Width: =Parent.Width
+          Height: =96
+          Fill: =RGBA(19, 35, 58, 1)
+    - atu_voltar:
+        Control: Classic/Icon
+        Properties:
+          X: =20
+          Y: =24
+          Width: =48
+          Height: =48
+          Icon: =Icon.ArrowLeft
+          Color: =RGBA(255, 255, 255, 1)
+          OnSelect: =Navigate('Tela Inicio', ScreenTransition.None)
+          AccessibleLabel: ="Voltar ao início"
+          Tooltip: ="Voltar ao início"
+    - atu_titulo:
+        Control: Label
+        Properties:
+          X: =88
+          Y: =18
+          Width: =520
+          Height: =60
+          Font: =Font.'Segoe UI'
+          Text: ="Atualizar status"
+          Size: =22
+          Color: =RGBA(255, 255, 255, 1)
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    - atu_ajuda:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =112
+          Width: =576
+          Height: =40
+          Font: =Font.'Segoe UI'
+          Text: ="Escolha um pedido em aberto"
+          Size: =16
+          Color: =RGBA(31, 41, 55, 1)
+          FontWeight: =FontWeight.Semibold
+    - atu_lista:
+        Control: Gallery
+        Variant: Vertical
+        Properties:
+          X: =32
+          Y: =160
+          Width: =576
+          Height: =480
+          Items: =SortByColumns(Filter(colPedidos, Status <> "Entregue"), "DataEntrega", SortOrder.Ascending)
+          TemplateSize: =96
+          TemplatePadding: =0
+          ShowScrollbar: =true
+          AccessibleLabel: ="Lista de pedidos"
+        Children:
+        - atu_g_fundo:
+            Control: Rectangle
+            Properties:
+              X: =0
+              Y: =0
+              Width: =Parent.TemplateWidth
+              Height: =Parent.TemplateHeight - 8
+              Fill: =If(ThisItem.IsSelected, RGBA(219, 234, 254, 1), RGBA(255, 255, 255, 1))
+              OnSelect: =Select(Parent)
+        - atu_g_nome:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =8
+              Width: =360
+              Height: =36
+              Font: =Font.'Segoe UI'
+              Text: =ThisItem.Pedido & "  " & ThisItem.Cliente
+              Size: =15
+              Color: =RGBA(31, 41, 55, 1)
+              FontWeight: =FontWeight.Semibold
+              OnSelect: =Select(Parent)
+        - atu_g_desc:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =44
+              Width: =360
+              Height: =32
+              Font: =Font.'Segoe UI'
+              Text: =ThisItem.Descricao
+              Size: =14
+              Color: =RGBA(71, 85, 105, 1)
+              FontWeight: =FontWeight.Normal
+              OnSelect: =Select(Parent)
+        - atu_g_status:
+            Control: Label
+            Properties:
+              X: =384
+              Y: =8
+              Width: =176
+              Height: =36
+              Font: =Font.'Segoe UI'
+              Text: =ThisItem.Status
+              Size: =14
+              Color: =RGBA(29, 78, 216, 1)
+              FontWeight: =FontWeight.Semibold
+              Align: =Align.Right
+              OnSelect: =Select(Parent)
+        - atu_g_data:
+            Control: Label
+            Properties:
+              X: =384
+              Y: =44
+              Width: =176
+              Height: =32
+              Font: =Font.'Segoe UI'
+              Text: =If(ThisItem.Status <> "Entregue" && ThisItem.DataEntrega < Today(), "Atrasado ", "") & Text(ThisItem.DataEntrega, "dd/mm/yy")
+              Size: =13
+              Color: =If(ThisItem.Status <> "Entregue" && ThisItem.DataEntrega < Today(), RGBA(185, 28, 28, 1), RGBA(71, 85, 105, 1))
+              FontWeight: =FontWeight.Normal
+              Align: =Align.Right
+              OnSelect: =Select(Parent)
+    - atu_painel:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =664
+          Width: =Parent.Width
+          Height: =Parent.Height - Self.Y
+          Fill: =RGBA(255, 255, 255, 1)
+    - atu_escolhido:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =680
+          Width: =576
+          Height: =44
+          Font: =Font.'Segoe UI'
+          Text: =If(IsBlank(atu_lista.Selected.Pedido), "Nenhum pedido em aberto", atu_lista.Selected.Pedido & "  " & atu_lista.Selected.Cliente)
+          Size: =18
+          Color: =RGBA(31, 41, 55, 1)
+          FontWeight: =FontWeight.Semibold
+    - atu_lbl1:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =738
+          Width: =576
+          Height: =34
+          Font: =Font.'Segoe UI'
+          Text: ="Novo status"
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - atu_status:
+        Control: Classic/DropDown
+        Properties:
+          X: =32
+          Y: =774
+          Width: =576
+          Height: =64
+          Font: =Font.'Segoe UI'
+          Items: =["Orçamento", "Em produção", "Pronto", "Entregue"]
+          Default: =atu_lista.Selected.Status
+          AccessibleLabel: ="Novo status"
+          BorderColor: =RGBA(148, 163, 184, 1)
+          BorderThickness: =1
+          Color: =RGBA(31, 41, 55, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          Size: =16
+    - atu_lbl2:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =856
+          Width: =576
+          Height: =34
+          Font: =Font.'Segoe UI'
+          Text: ="Valor em reais"
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - atu_valor:
+        Control: Classic/TextInput
+        Properties:
+          X: =32
+          Y: =892
+          Width: =576
+          Height: =64
+          Font: =Font.'Segoe UI'
+          Default: =Text(atu_lista.Selected.Valor)
+          Format: =TextFormat.Number
+          AccessibleLabel: ="Valor em reais"
+          BorderColor: =RGBA(148, 163, 184, 1)
+          BorderThickness: =1
+          Color: =RGBA(31, 41, 55, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          Size: =16
+          RadiusTopLeft: =6
+          RadiusTopRight: =6
+          RadiusBottomLeft: =6
+          RadiusBottomRight: =6
+    - atu_salvar:
+        Control: Classic/Button
+        Properties:
+          X: =32
+          Y: =996
+          Width: =576
+          Height: =80
+          Font: =Font.'Segoe UI'
+          Text: ="Salvar"
+          OnSelect: |-
+            =If(
+                IsBlank(atu_lista.Selected.Pedido),
+                Notify("Escolha um pedido na lista.", NotificationType.Error),
+                atu_status.Selected.Value = "Entregue" && Value(Coalesce(atu_valor.Text, "0")) <= 0,
+                Notify("Informe o valor antes de marcar como Entregue.", NotificationType.Error),
+                With(
+                    {escolhido: atu_lista.Selected.Pedido, novoStatus: atu_status.Selected.Value, novoValor: Value(Coalesce(atu_valor.Text, "0"))},
+                    UpdateIf(colPedidos, Pedido = escolhido, {Status: novoStatus, Valor: novoValor});
+                    Notify("Pedido " & escolhido & " agora está como " & novoStatus & ".", NotificationType.Success)
+                )
+            )
+          Fill: =RGBA(29, 78, 216, 1)
+          Color: =RGBA(255, 255, 255, 1)
+          Size: =17
+          FontWeight: =FontWeight.Semibold
+          HoverFill: =ColorFade(RGBA(29, 78, 216, 1), -10%)
+          HoverColor: =RGBA(255, 255, 255, 1)
+          PressedFill: =ColorFade(RGBA(29, 78, 216, 1), -20%)
+          BorderThickness: =0
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8

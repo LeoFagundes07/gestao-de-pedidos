@@ -1,0 +1,234 @@
+Screens:
+  Tela Novo:
+    Properties:
+      Fill: =RGBA(238, 242, 247, 1)
+    Children:
+    - nov_topo:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =0
+          Width: =Parent.Width
+          Height: =96
+          Fill: =RGBA(19, 35, 58, 1)
+    - nov_voltar:
+        Control: Classic/Icon
+        Properties:
+          X: =20
+          Y: =24
+          Width: =48
+          Height: =48
+          Icon: =Icon.ArrowLeft
+          Color: =RGBA(255, 255, 255, 1)
+          OnSelect: =Navigate('Tela Inicio', ScreenTransition.None)
+          AccessibleLabel: ="Voltar ao início"
+          Tooltip: ="Voltar ao início"
+    - nov_titulo:
+        Control: Label
+        Properties:
+          X: =88
+          Y: =18
+          Width: =520
+          Height: =60
+          Font: =Font.'Segoe UI'
+          Text: ="Cadastrar pedido"
+          Size: =22
+          Color: =RGBA(255, 255, 255, 1)
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    - nov_lbl1:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =130
+          Width: =576
+          Height: =34
+          Font: =Font.'Segoe UI'
+          Text: ="Cliente"
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - nov_cliente:
+        Control: Classic/DropDown
+        Properties:
+          X: =32
+          Y: =166
+          Width: =576
+          Height: =64
+          Font: =Font.'Segoe UI'
+          Items: =colClientes
+          AccessibleLabel: ="Cliente"
+          BorderColor: =RGBA(148, 163, 184, 1)
+          BorderThickness: =1
+          Color: =RGBA(31, 41, 55, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          Size: =16
+    - nov_lbl2:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =254
+          Width: =576
+          Height: =34
+          Font: =Font.'Segoe UI'
+          Text: ="Descrição do pedido"
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - nov_descricao:
+        Control: Classic/TextInput
+        Properties:
+          X: =32
+          Y: =290
+          Width: =576
+          Height: =64
+          Font: =Font.'Segoe UI'
+          Default: =""
+          HintText: |-
+            ="Ex.: troféu com nome"
+          MaxLength: =100
+          AccessibleLabel: ="Descrição do pedido"
+          BorderColor: =RGBA(148, 163, 184, 1)
+          BorderThickness: =1
+          Color: =RGBA(31, 41, 55, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          Size: =16
+          RadiusTopLeft: =6
+          RadiusTopRight: =6
+          RadiusBottomLeft: =6
+          RadiusBottomRight: =6
+    - nov_lbl3:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =378
+          Width: =576
+          Height: =34
+          Font: =Font.'Segoe UI'
+          Text: ="Categoria"
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - nov_categoria:
+        Control: Classic/DropDown
+        Properties:
+          X: =32
+          Y: =414
+          Width: =576
+          Height: =64
+          Font: =Font.'Segoe UI'
+          Items: =["Brindes", "Festas", "Modelos", "Peças"]
+          AccessibleLabel: ="Categoria"
+          BorderColor: =RGBA(148, 163, 184, 1)
+          BorderThickness: =1
+          Color: =RGBA(31, 41, 55, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          Size: =16
+    - nov_lbl4:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =502
+          Width: =576
+          Height: =34
+          Font: =Font.'Segoe UI'
+          Text: ="Valor em reais (opcional)"
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - nov_valor:
+        Control: Classic/TextInput
+        Properties:
+          X: =32
+          Y: =538
+          Width: =576
+          Height: =64
+          Font: =Font.'Segoe UI'
+          Default: =""
+          HintText: ="0,00"
+          Format: =TextFormat.Number
+          AccessibleLabel: ="Valor em reais"
+          BorderColor: =RGBA(148, 163, 184, 1)
+          BorderThickness: =1
+          Color: =RGBA(31, 41, 55, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          Size: =16
+          RadiusTopLeft: =6
+          RadiusTopRight: =6
+          RadiusBottomLeft: =6
+          RadiusBottomRight: =6
+    - nov_lbl5:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =626
+          Width: =576
+          Height: =34
+          Font: =Font.'Segoe UI'
+          Text: ="Data de entrega"
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - nov_entrega:
+        Control: Classic/DatePicker
+        Properties:
+          X: =32
+          Y: =662
+          Width: =576
+          Height: =64
+          Font: =Font.'Segoe UI'
+          DefaultDate: =DateAdd(Today(), 7, TimeUnit.Days)
+          AccessibleLabel: ="Data de entrega"
+          BorderColor: =RGBA(148, 163, 184, 1)
+          BorderThickness: =1
+          Color: =RGBA(31, 41, 55, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          Size: =16
+    - nov_salvar:
+        Control: Classic/Button
+        Properties:
+          X: =32
+          Y: =780
+          Width: =576
+          Height: =80
+          Font: =Font.'Segoe UI'
+          Text: ="Cadastrar pedido"
+          OnSelect: |-
+            =If(
+                IsBlank(Trim(nov_descricao.Text)) || IsBlank(nov_entrega.SelectedDate),
+                Notify("Preencha a descrição e a data de entrega.", NotificationType.Error),
+                nov_entrega.SelectedDate < Today(),
+                Notify("A data de entrega não pode estar no passado.", NotificationType.Error),
+                With(
+                    {numero: "PED-" & Text(Max(colPedidos, Value(Right(Pedido, 4))) + 1, "0000")},
+                    Collect(
+                        colPedidos,
+                        {
+                            Pedido: numero,
+                            Cliente: nov_cliente.Selected.Value,
+                            Descricao: Trim(nov_descricao.Text),
+                            Categoria: nov_categoria.Selected.Value,
+                            Valor: Value(Coalesce(nov_valor.Text, "0")),
+                            DataEntrega: nov_entrega.SelectedDate,
+                            Status: "Orçamento"
+                        }
+                    );
+                    Notify("Pedido " & numero & " cadastrado.", NotificationType.Success)
+                );
+                Reset(nov_descricao);
+                Reset(nov_valor);
+                Reset(nov_entrega);
+                Navigate('Tela Inicio', ScreenTransition.None)
+            )
+          Fill: =RGBA(29, 78, 216, 1)
+          Color: =RGBA(255, 255, 255, 1)
+          Size: =17
+          FontWeight: =FontWeight.Semibold
+          HoverFill: =ColorFade(RGBA(29, 78, 216, 1), -10%)
+          HoverColor: =RGBA(255, 255, 255, 1)
+          PressedFill: =ColorFade(RGBA(29, 78, 216, 1), -20%)
+          BorderThickness: =0
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8

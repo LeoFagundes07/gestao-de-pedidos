@@ -68,13 +68,13 @@ Em `salesforce/force-app/main/default`:
 
 ## 6. Power Platform: aplicativo sem servidor
 
-Em `power-platform/formulas.fx`:
+Em `power-platform/telas`:
 
 - `Filter` faz o papel do `WHERE`, e `SortByColumns`, o do `ORDER BY`.
 - `ThisItem` é a linha atual da galeria.
-- O botão Salvar repete a regra de não entregar sem valor.
+- O botão Salvar de `4-atualizar.pa.yaml` repete a regra de não entregar sem valor.
 
-**Pratique:** crie a lista no SharePoint e a tela de lista.
+**Pratique:** cole as telas no Power Apps e mude a cor do cabeçalho.
 
 ## 7. Prompt: pedir com critério
 

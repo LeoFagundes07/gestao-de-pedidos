@@ -1,34 +1,34 @@
-# Aplicativo de pedidos na Power Platform
+# Central de pedidos no Power Apps
 
-Desenho de um aplicativo para registrar pedidos e receber aviso de atraso. Usa SharePoint, Power Apps e Power Automate.
+Aplicativo de celular para cadastrar pedidos, acompanhar prazos e ouvir o cliente depois da entrega.
 
-## Lista do SharePoint: Pedidos
+![Simulação das cinco telas do aplicativo](simulacao-das-telas.png)
 
-| Coluna | Tipo | Regra |
-|---|---|---|
-| Title | Texto | Descrição do pedido, obrigatória |
-| Cliente | Texto | Obrigatório |
-| Valor | Moeda | |
-| DataEntrega | Data | Obrigatória |
-| Status | Escolha | Orçamento, Em produção, Pronto, Entregue |
-| Responsavel | Pessoa | Recebe o aviso de atraso |
+*Simulação feita a partir do código das telas. A imagem do aplicativo real entra aqui depois da montagem.*
 
-## Telas do Power Apps
+**Situação:** telas e fórmulas prontas. Falta montar no Power Apps Studio.
 
-1. **Lista:** pedidos com filtro de status e atrasados em destaque.
-2. **Edição:** formulário que não aceita "Entregue" sem valor.
+## Telas
 
-As fórmulas principais estão em `formulas.fx`. O filtro `drpStatus` precisa ter a opção "Todos" além dos quatro status.
+| Tela | O que faz |
+|---|---|
+| Início | Saudação, pedidos em aberto, atrasados e atalhos |
+| Cadastrar pedido | Exige descrição e data futura, e gera o número do pedido |
+| Pesquisar pedido | Busca por número, cliente ou produto, com filtro de status |
+| Atualizar status | Não aceita "Entregue" sem valor |
+| Pesquisa de satisfação | Nota de 1 a 5 e comentário sobre um pedido entregue |
 
-## Fluxo do Power Automate: aviso de atraso
+## Como montar
 
-1. **Recorrência:** dias úteis, às 8h.
-2. **Obter itens** da lista Pedidos, com o filtro:
-   `DataEntrega lt '@{formatDateTime(convertFromUtc(utcNow(),'E. South America Standard Time'),'yyyy-MM-dd')}' and Status ne 'Entregue'`
-3. **Aplicar a cada** item: enviar e-mail ao responsável com pedido, cliente e prazo.
+1. Em [make.powerapps.com](https://make.powerapps.com), crie um aplicativo de tela em branco no formato **Telefone**.
+2. Abra um arquivo da pasta [`telas`](telas), copie todo o conteúdo e cole na **Exibição de árvore** (Ctrl+V). Repita com os cinco arquivos.
+3. Os avisos de tela inexistente somem quando a última tela for colada.
+4. Apague a tela vazia, deixe **Tela Inicio** como a primeira e clique em **Visualizar**.
+
+O aplicativo abre com 12 pedidos fictícios, guardados na coleção `colPedidos`. Os dados voltam ao início quando ele é fechado.
 
 ## Próximos passos
 
-- [ ] Criar a lista e o aplicativo em um ambiente de desenvolvedor
-- [ ] Testar o fluxo com três pedidos: atrasado, no prazo e entregue
-- [ ] Publicar as telas nesta pasta
+- [ ] Montar no Studio e publicar as telas reais
+- [ ] Trocar a coleção por uma lista do SharePoint, para guardar os dados
+- [ ] Criar no Power Automate o aviso diário de pedidos atrasados

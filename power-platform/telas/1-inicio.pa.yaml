@@ -1,0 +1,299 @@
+Screens:
+  Tela Inicio:
+    Properties:
+      Fill: =RGBA(238, 242, 247, 1)
+      OnVisible: |-
+        =If(
+            IsEmpty(colPedidos),
+            ClearCollect(
+                colPedidos,
+                {Pedido: "PED-0049", Cliente: "Estúdio Nuvem", Descricao: "Suporte de parede", Categoria: "Peças", Valor: 245, DataEntrega: Date(2026, 12, 4), Status: "Entregue"},
+                {Pedido: "PED-0050", Cliente: "Maquetes Horizonte", Descricao: "Topo de bolo", Categoria: "Festas", Valor: 100, DataEntrega: Date(2026, 12, 13), Status: "Entregue"},
+                {Pedido: "PED-0051", Cliente: "Maquetes Horizonte", Descricao: "Peça de reposição", Categoria: "Peças", Valor: 65, DataEntrega: Date(2026, 12, 17), Status: "Entregue"},
+                {Pedido: "PED-0052", Cliente: "Ateliê Girassol", Descricao: "Suporte de parede", Categoria: "Peças", Valor: 230, DataEntrega: Date(2026, 12, 9), Status: "Entregue"},
+                {Pedido: "PED-0053", Cliente: "Estúdio Nuvem", Descricao: "Chaveiro personalizado", Categoria: "Brindes", Valor: 395, DataEntrega: Date(2026, 12, 19), Status: "Em produção"},
+                {Pedido: "PED-0054", Cliente: "Maquetes Horizonte", Descricao: "Chaveiro personalizado", Categoria: "Brindes", Valor: 325, DataEntrega: Date(2026, 12, 16), Status: "Em produção"},
+                {Pedido: "PED-0055", Cliente: "Bike Center Trilha", Descricao: "Suporte de parede", Categoria: "Peças", Valor: 115, DataEntrega: Date(2026, 12, 18), Status: "Entregue"},
+                {Pedido: "PED-0056", Cliente: "Pet Shop Focinho", Descricao: "Topo de bolo", Categoria: "Festas", Valor: 60, DataEntrega: Date(2027, 1, 1), Status: "Em produção"},
+                {Pedido: "PED-0057", Cliente: "Pet Shop Focinho", Descricao: "Miniatura", Categoria: "Modelos", Valor: 245, DataEntrega: Date(2026, 12, 23), Status: "Entregue"},
+                {Pedido: "PED-0058", Cliente: "Maquetes Horizonte", Descricao: "Topo de bolo", Categoria: "Festas", Valor: 120, DataEntrega: Date(2026, 12, 28), Status: "Em produção"},
+                {Pedido: "PED-0059", Cliente: "Pet Shop Focinho", Descricao: "Kit de lembrancinhas", Categoria: "Festas", Valor: 255, DataEntrega: Date(2027, 1, 2), Status: "Pronto"},
+                {Pedido: "PED-0060", Cliente: "Bike Center Trilha", Descricao: "Peça de reposição", Categoria: "Peças", Valor: 45, DataEntrega: Date(2027, 1, 1), Status: "Orçamento"}
+            );
+            ClearCollect(colClientes, ["Ateliê Girassol", "Bike Center Trilha", "Doceria Canela", "Escola Pequeno Passo", "Estúdio Nuvem", "Maquetes Horizonte", "Papelaria Ponto Final", "Pet Shop Focinho"])
+        )
+    Children:
+    - ini_topo:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =0
+          Width: =Parent.Width
+          Height: =300
+          Fill: =RGBA(19, 35, 58, 1)
+    - ini_foto:
+        Control: Image
+        Properties:
+          X: =250
+          Y: =36
+          Width: =140
+          Height: =140
+          Image: =User().Image
+          RadiusTopLeft: =70
+          RadiusTopRight: =70
+          RadiusBottomLeft: =70
+          RadiusBottomRight: =70
+          BorderColor: =RGBA(255, 255, 255, 1)
+          BorderThickness: =2
+          ImagePosition: =ImagePosition.Fill
+          AccessibleLabel: ="Foto do usuário"
+    - ini_ola:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =190
+          Width: =576
+          Height: =48
+          Font: =Font.'Segoe UI'
+          Text: ="Olá, " & First(Split(User().FullName, " ")).Value
+          Size: =24
+          Color: =RGBA(255, 255, 255, 1)
+          FontWeight: =FontWeight.Semibold
+          Align: =Align.Center
+    - ini_app:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =240
+          Width: =576
+          Height: =36
+          Font: =Font.'Segoe UI'
+          Text: ="Central de pedidos"
+          Size: =15
+          Color: =RGBA(203, 213, 225, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Center
+    - ini_cartao1:
+        Control: Rectangle
+        Properties:
+          X: =32
+          Y: =330
+          Width: =280
+          Height: =110
+          Fill: =RGBA(255, 255, 255, 1)
+    - ini_cartao2:
+        Control: Rectangle
+        Properties:
+          X: =328
+          Y: =330
+          Width: =280
+          Height: =110
+          Fill: =RGBA(255, 255, 255, 1)
+    - ini_num1:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =340
+          Width: =248
+          Height: =54
+          Font: =Font.'Segoe UI'
+          Text: =CountRows(Filter(colPedidos, Status <> "Entregue"))
+          Size: =30
+          Color: =RGBA(31, 41, 55, 1)
+          FontWeight: =FontWeight.Semibold
+    - ini_txt1:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =394
+          Width: =248
+          Height: =34
+          Font: =Font.'Segoe UI'
+          Text: ="pedidos em aberto"
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - ini_num2:
+        Control: Label
+        Properties:
+          X: =344
+          Y: =340
+          Width: =248
+          Height: =54
+          Font: =Font.'Segoe UI'
+          Text: =CountRows(Filter(colPedidos, Status <> "Entregue" && DataEntrega < Today()))
+          Size: =30
+          Color: =RGBA(185, 28, 28, 1)
+          FontWeight: =FontWeight.Semibold
+    - ini_txt2:
+        Control: Label
+        Properties:
+          X: =344
+          Y: =394
+          Width: =248
+          Height: =34
+          Font: =Font.'Segoe UI'
+          Text: ="atrasados"
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - ini_perg:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =474
+          Width: =576
+          Height: =48
+          Font: =Font.'Segoe UI'
+          Text: ="O que você quer fazer?"
+          Size: =20
+          Color: =RGBA(31, 41, 55, 1)
+          FontWeight: =FontWeight.Semibold
+    - ini_btn_novo:
+        Control: Classic/Button
+        Properties:
+          X: =32
+          Y: =540
+          Width: =280
+          Height: =230
+          Font: =Font.'Segoe UI'
+          Text: ="Cadastrar pedido"
+          OnSelect: =Navigate('Tela Novo', ScreenTransition.None)
+          Fill: =RGBA(255, 255, 255, 1)
+          Color: =RGBA(31, 41, 55, 1)
+          Size: =16
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Bottom
+          PaddingBottom: =28
+          HoverFill: =RGBA(219, 234, 254, 1)
+          HoverColor: =RGBA(31, 41, 55, 1)
+          PressedFill: =RGBA(191, 219, 254, 1)
+          PressedColor: =RGBA(31, 41, 55, 1)
+          BorderColor: =RGBA(203, 213, 225, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - ini_ico_novo:
+        Control: Classic/Icon
+        Properties:
+          X: =132
+          Y: =588
+          Width: =80
+          Height: =80
+          Icon: =Icon.Add
+          Color: =RGBA(29, 78, 216, 1)
+          OnSelect: =Navigate('Tela Novo', ScreenTransition.None)
+          AccessibleLabel: ="Cadastrar pedido"
+    - ini_btn_pesq:
+        Control: Classic/Button
+        Properties:
+          X: =328
+          Y: =540
+          Width: =280
+          Height: =230
+          Font: =Font.'Segoe UI'
+          Text: ="Pesquisar pedido"
+          OnSelect: =Navigate('Tela Pesquisa', ScreenTransition.None)
+          Fill: =RGBA(255, 255, 255, 1)
+          Color: =RGBA(31, 41, 55, 1)
+          Size: =16
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Bottom
+          PaddingBottom: =28
+          HoverFill: =RGBA(219, 234, 254, 1)
+          HoverColor: =RGBA(31, 41, 55, 1)
+          PressedFill: =RGBA(191, 219, 254, 1)
+          PressedColor: =RGBA(31, 41, 55, 1)
+          BorderColor: =RGBA(203, 213, 225, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - ini_ico_pesq:
+        Control: Classic/Icon
+        Properties:
+          X: =428
+          Y: =588
+          Width: =80
+          Height: =80
+          Icon: =Icon.Search
+          Color: =RGBA(29, 78, 216, 1)
+          OnSelect: =Navigate('Tela Pesquisa', ScreenTransition.None)
+          AccessibleLabel: ="Pesquisar pedido"
+    - ini_btn_atual:
+        Control: Classic/Button
+        Properties:
+          X: =32
+          Y: =790
+          Width: =280
+          Height: =230
+          Font: =Font.'Segoe UI'
+          Text: ="Atualizar status"
+          OnSelect: =Navigate('Tela Atualizar', ScreenTransition.None)
+          Fill: =RGBA(255, 255, 255, 1)
+          Color: =RGBA(31, 41, 55, 1)
+          Size: =16
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Bottom
+          PaddingBottom: =28
+          HoverFill: =RGBA(219, 234, 254, 1)
+          HoverColor: =RGBA(31, 41, 55, 1)
+          PressedFill: =RGBA(191, 219, 254, 1)
+          PressedColor: =RGBA(31, 41, 55, 1)
+          BorderColor: =RGBA(203, 213, 225, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - ini_ico_atual:
+        Control: Classic/Icon
+        Properties:
+          X: =132
+          Y: =838
+          Width: =80
+          Height: =80
+          Icon: =Icon.Edit
+          Color: =RGBA(29, 78, 216, 1)
+          OnSelect: =Navigate('Tela Atualizar', ScreenTransition.None)
+          AccessibleLabel: ="Atualizar status"
+    - ini_btn_sat:
+        Control: Classic/Button
+        Properties:
+          X: =328
+          Y: =790
+          Width: =280
+          Height: =230
+          Font: =Font.'Segoe UI'
+          Text: ="Pesquisa de satisfação"
+          OnSelect: =Navigate('Tela Satisfacao', ScreenTransition.None)
+          Fill: =RGBA(255, 255, 255, 1)
+          Color: =RGBA(31, 41, 55, 1)
+          Size: =16
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Bottom
+          PaddingBottom: =28
+          HoverFill: =RGBA(219, 234, 254, 1)
+          HoverColor: =RGBA(31, 41, 55, 1)
+          PressedFill: =RGBA(191, 219, 254, 1)
+          PressedColor: =RGBA(31, 41, 55, 1)
+          BorderColor: =RGBA(203, 213, 225, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - ini_ico_sat:
+        Control: Classic/Icon
+        Properties:
+          X: =428
+          Y: =838
+          Width: =80
+          Height: =80
+          Icon: =Icon.ThumbsUp
+          Color: =RGBA(29, 78, 216, 1)
+          OnSelect: =Navigate('Tela Satisfacao', ScreenTransition.None)
+          AccessibleLabel: ="Pesquisa de satisfação"

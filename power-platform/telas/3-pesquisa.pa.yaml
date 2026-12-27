@@ -1,0 +1,202 @@
+Screens:
+  Tela Pesquisa:
+    Properties:
+      Fill: =RGBA(238, 242, 247, 1)
+    Children:
+    - pes_topo:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =0
+          Width: =Parent.Width
+          Height: =96
+          Fill: =RGBA(19, 35, 58, 1)
+    - pes_voltar:
+        Control: Classic/Icon
+        Properties:
+          X: =20
+          Y: =24
+          Width: =48
+          Height: =48
+          Icon: =Icon.ArrowLeft
+          Color: =RGBA(255, 255, 255, 1)
+          OnSelect: =Navigate('Tela Inicio', ScreenTransition.None)
+          AccessibleLabel: ="Voltar ao início"
+          Tooltip: ="Voltar ao início"
+    - pes_titulo:
+        Control: Label
+        Properties:
+          X: =88
+          Y: =18
+          Width: =520
+          Height: =60
+          Font: =Font.'Segoe UI'
+          Text: ="Pesquisar pedido"
+          Size: =22
+          Color: =RGBA(255, 255, 255, 1)
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    - pes_busca:
+        Control: Classic/TextInput
+        Properties:
+          X: =32
+          Y: =124
+          Width: =576
+          Height: =64
+          Font: =Font.'Segoe UI'
+          Default: =""
+          HintText: ="Digite o número, o cliente ou o produto"
+          AccessibleLabel: ="Buscar pedido"
+          DelayOutput: =true
+          Clear: =true
+          BorderColor: =RGBA(148, 163, 184, 1)
+          BorderThickness: =1
+          Color: =RGBA(31, 41, 55, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          Size: =16
+          RadiusTopLeft: =6
+          RadiusTopRight: =6
+          RadiusBottomLeft: =6
+          RadiusBottomRight: =6
+    - pes_lbl1:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =206
+          Width: =576
+          Height: =34
+          Font: =Font.'Segoe UI'
+          Text: ="Status"
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - pes_status:
+        Control: Classic/DropDown
+        Properties:
+          X: =32
+          Y: =242
+          Width: =576
+          Height: =64
+          Font: =Font.'Segoe UI'
+          Items: =["Todos", "Orçamento", "Em produção", "Pronto", "Entregue"]
+          AccessibleLabel: ="Filtrar por status"
+          BorderColor: =RGBA(148, 163, 184, 1)
+          BorderThickness: =1
+          Color: =RGBA(31, 41, 55, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          Size: =16
+    - pes_total:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =322
+          Width: =576
+          Height: =36
+          Font: =Font.'Segoe UI'
+          Text: =CountRows(pes_lista.AllItems) & If(CountRows(pes_lista.AllItems) = 1, " pedido", " pedidos")
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - pes_lista:
+        Control: Gallery
+        Variant: Vertical
+        Properties:
+          X: =32
+          Y: =366
+          Width: =576
+          Height: =740
+          Items: |-
+            =SortByColumns(
+                Filter(
+                    colPedidos,
+                    (pes_status.Selected.Value = "Todos" || Status = pes_status.Selected.Value) &&
+                    (
+                        IsBlank(pes_busca.Text) ||
+                        Lower(Trim(pes_busca.Text)) in Lower(Pedido & " " & Cliente & " " & Descricao)
+                    )
+                ),
+                "DataEntrega",
+                SortOrder.Ascending
+            )
+          TemplateSize: =96
+          TemplatePadding: =0
+          ShowScrollbar: =true
+          AccessibleLabel: ="Lista de pedidos"
+        Children:
+        - pes_g_fundo:
+            Control: Rectangle
+            Properties:
+              X: =0
+              Y: =0
+              Width: =Parent.TemplateWidth
+              Height: =Parent.TemplateHeight - 8
+              Fill: =RGBA(255, 255, 255, 1)
+              OnSelect: =Select(Parent)
+        - pes_g_nome:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =8
+              Width: =360
+              Height: =36
+              Font: =Font.'Segoe UI'
+              Text: =ThisItem.Pedido & "  " & ThisItem.Cliente
+              Size: =15
+              Color: =RGBA(31, 41, 55, 1)
+              FontWeight: =FontWeight.Semibold
+              OnSelect: =Select(Parent)
+        - pes_g_desc:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =44
+              Width: =360
+              Height: =32
+              Font: =Font.'Segoe UI'
+              Text: =ThisItem.Descricao
+              Size: =14
+              Color: =RGBA(71, 85, 105, 1)
+              FontWeight: =FontWeight.Normal
+              OnSelect: =Select(Parent)
+        - pes_g_status:
+            Control: Label
+            Properties:
+              X: =384
+              Y: =8
+              Width: =176
+              Height: =36
+              Font: =Font.'Segoe UI'
+              Text: =ThisItem.Status
+              Size: =14
+              Color: =RGBA(29, 78, 216, 1)
+              FontWeight: =FontWeight.Semibold
+              Align: =Align.Right
+              OnSelect: =Select(Parent)
+        - pes_g_data:
+            Control: Label
+            Properties:
+              X: =384
+              Y: =44
+              Width: =176
+              Height: =32
+              Font: =Font.'Segoe UI'
+              Text: =If(ThisItem.Status <> "Entregue" && ThisItem.DataEntrega < Today(), "Atrasado ", "") & Text(ThisItem.DataEntrega, "dd/mm/yy")
+              Size: =13
+              Color: =If(ThisItem.Status <> "Entregue" && ThisItem.DataEntrega < Today(), RGBA(185, 28, 28, 1), RGBA(71, 85, 105, 1))
+              FontWeight: =FontWeight.Normal
+              Align: =Align.Right
+              OnSelect: =Select(Parent)
+    - pes_vazio:
+        Control: Label
+        Properties:
+          X: =64
+          Y: =480
+          Width: =512
+          Height: =80
+          Font: =Font.'Segoe UI'
+          Text: ="Nenhum pedido encontrado. Tente outro nome ou status."
+          Size: =16
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Center
+          Visible: =IsEmpty(pes_lista.AllItems)

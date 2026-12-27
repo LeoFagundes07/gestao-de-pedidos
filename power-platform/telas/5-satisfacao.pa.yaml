@@ -1,0 +1,174 @@
+Screens:
+  Tela Satisfacao:
+    Properties:
+      Fill: =RGBA(238, 242, 247, 1)
+    Children:
+    - sat_topo:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =0
+          Width: =Parent.Width
+          Height: =96
+          Fill: =RGBA(19, 35, 58, 1)
+    - sat_voltar:
+        Control: Classic/Icon
+        Properties:
+          X: =20
+          Y: =24
+          Width: =48
+          Height: =48
+          Icon: =Icon.ArrowLeft
+          Color: =RGBA(255, 255, 255, 1)
+          OnSelect: =Navigate('Tela Inicio', ScreenTransition.None)
+          AccessibleLabel: ="Voltar ao início"
+          Tooltip: ="Voltar ao início"
+    - sat_titulo:
+        Control: Label
+        Properties:
+          X: =88
+          Y: =18
+          Width: =520
+          Height: =60
+          Font: =Font.'Segoe UI'
+          Text: ="Pesquisa de satisfação"
+          Size: =22
+          Color: =RGBA(255, 255, 255, 1)
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    - sat_lbl1:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =130
+          Width: =576
+          Height: =34
+          Font: =Font.'Segoe UI'
+          Text: ="Pedido entregue"
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - sat_pedido:
+        Control: Classic/DropDown
+        Properties:
+          X: =32
+          Y: =166
+          Width: =576
+          Height: =64
+          Font: =Font.'Segoe UI'
+          Items: =ForAll(Sort(Filter(colPedidos, Status = "Entregue"), Pedido, SortOrder.Descending), Pedido)
+          AccessibleLabel: ="Pedido entregue"
+          BorderColor: =RGBA(148, 163, 184, 1)
+          BorderThickness: =1
+          Color: =RGBA(31, 41, 55, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          Size: =16
+    - sat_detalhe:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =236
+          Width: =576
+          Height: =36
+          Font: =Font.'Segoe UI'
+          Text: |-
+            =With({p: LookUp(colPedidos, Pedido = sat_pedido.Selected.Value)}, p.Cliente & ", " & p.Descricao)
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - sat_perg:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =310
+          Width: =576
+          Height: =44
+          Font: =Font.'Segoe UI'
+          Text: ="Como foi a sua experiência?"
+          Size: =18
+          Color: =RGBA(31, 41, 55, 1)
+          FontWeight: =FontWeight.Semibold
+    - sat_nota:
+        Control: Rating
+        Properties:
+          X: =32
+          Y: =366
+          Width: =360
+          Height: =72
+          Default: =0
+          Max: =5
+          RatingFill: =RGBA(202, 138, 4, 1)
+          AccessibleLabel: ="Nota de 1 a 5"
+    - sat_lbl2:
+        Control: Label
+        Properties:
+          X: =32
+          Y: =470
+          Width: =576
+          Height: =34
+          Font: =Font.'Segoe UI'
+          Text: ="Comentário (opcional)"
+          Size: =14
+          Color: =RGBA(71, 85, 105, 1)
+          FontWeight: =FontWeight.Normal
+    - sat_comentario:
+        Control: Classic/TextInput
+        Properties:
+          X: =32
+          Y: =506
+          Width: =576
+          Height: =180
+          Font: =Font.'Segoe UI'
+          Default: =""
+          Mode: =TextMode.MultiLine
+          HintText: ="Conte o que foi bom ou o que pode melhorar"
+          MaxLength: =500
+          AccessibleLabel: ="Comentário"
+          BorderColor: =RGBA(148, 163, 184, 1)
+          BorderThickness: =1
+          Color: =RGBA(31, 41, 55, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          Size: =16
+          RadiusTopLeft: =6
+          RadiusTopRight: =6
+          RadiusBottomLeft: =6
+          RadiusBottomRight: =6
+    - sat_enviar:
+        Control: Classic/Button
+        Properties:
+          X: =32
+          Y: =730
+          Width: =576
+          Height: =80
+          Font: =Font.'Segoe UI'
+          Text: ="Enviar avaliação"
+          OnSelect: |-
+            =If(
+                IsBlank(sat_pedido.Selected.Value) || sat_nota.Value = 0,
+                Notify("Escolha o pedido e dê uma nota.", NotificationType.Error),
+                Collect(
+                    colAvaliacoes,
+                    {
+                        Pedido: sat_pedido.Selected.Value,
+                        Nota: sat_nota.Value,
+                        Comentario: Trim(sat_comentario.Text),
+                        Data: Today()
+                    }
+                );
+                Notify("Obrigado pela avaliação.", NotificationType.Success);
+                Reset(sat_nota);
+                Reset(sat_comentario);
+                Navigate('Tela Inicio', ScreenTransition.None)
+            )
+          Fill: =RGBA(29, 78, 216, 1)
+          Color: =RGBA(255, 255, 255, 1)
+          Size: =17
+          FontWeight: =FontWeight.Semibold
+          HoverFill: =ColorFade(RGBA(29, 78, 216, 1), -10%)
+          HoverColor: =RGBA(255, 255, 255, 1)
+          PressedFill: =ColorFade(RGBA(29, 78, 216, 1), -20%)
+          BorderThickness: =0
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8

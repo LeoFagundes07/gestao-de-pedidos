@@ -11,7 +11,19 @@ Controle de pedidos com cliente, prazo, valor e status, ligado ao objeto padrão
 - Conjunto de permissões **Gestão de Pedidos**, sem permissão para excluir
 - Dados fictícios para importação, em `dados`
 
-O objeto, os campos, a regra e o Flow foram montados pela tela em um Trailhead Playground e testados com um pedido fictício: a regra bloqueou a entrega sem valor, o Flow criou a tarefa e o campo Atrasado foi marcado. Os arquivos desta pasta trazem a mesma configuração, mas ainda não foram publicados pelo Salesforce CLI. O conjunto de permissões existe só nos arquivos.
+O objeto, os campos, a regra e o Flow foram montados pela tela em um Trailhead Playground e testados com cinco pedidos fictícios: a regra bloqueou a entrega sem valor, o Flow criou a tarefa e o campo Atrasado foi marcado. Os arquivos desta pasta trazem a mesma configuração, mas ainda não foram publicados pelo Salesforce CLI. O conjunto de permissões existe só nos arquivos, e os relatórios existem só no Playground.
+
+## Relatórios
+
+Feitos com a amostra de cinco pedidos, por isso os totais são menores que os das outras pastas.
+
+**Faturamento por cliente:** só pedidos entregues, agrupados por cliente.
+
+![Relatório de faturamento por cliente, com total de R$ 1.890](telas/faturamento-por-cliente.png)
+
+**Pedidos atrasados:** filtra pela fórmula Atrasado.
+
+![Relatório com dois pedidos atrasados](telas/pedidos-atrasados.png)
 
 ## Como publicar
 
@@ -28,6 +40,6 @@ Para carregar os clientes e pedidos de uma vez, execute `scripts/carregar_dados.
 ## Próximos passos
 
 - [x] Montar no ambiente de testes e conferir a regra de validação e o Flow
+- [x] Cadastrar uma amostra e criar os dois relatórios
 - [ ] Criar a guia Pedidos 3D e carregar os 60 pedidos
-- [ ] Relatórios: faturamento por cliente e pedidos atrasados
-- [ ] Painel com os relatórios e telas nesta pasta
+- [ ] Reunir os relatórios em um painel

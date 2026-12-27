@@ -16,7 +16,7 @@ Todos os dados são fictícios e ficam em [`dados`](dados).
 | [`python-sql`](python-sql) | Banco SQLite, consultas SQL e testes automáticos | Pronto |
 | [`power-bi`](power-bi) | Consultas Power Query, modelo e medidas DAX | Base pronta, falta montar o relatório |
 | [`power-platform`](power-platform) | Lista do SharePoint, fórmulas do Power Apps e fluxo | Projeto desenhado, falta montar o aplicativo |
-| [`salesforce`](salesforce) | Objeto, campos, regra de validação, Flow e permissões | Montado e testado em um Playground, faltam dados e relatórios |
+| [`salesforce`](salesforce) | Objeto, campos, regra de validação, Flow, permissões e relatórios | Funcionando em um Playground com cinco pedidos e [dois relatórios](salesforce#relatórios), falta carregar todos os dados |
 | [`engenharia-de-prompt`](engenharia-de-prompt) | Prompt com critérios de aceite, casos de teste e avaliador | Base pronta, faltam os resultados dos testes |
 
 ## Regras de negócio
@@ -26,7 +26,7 @@ Todos os dados são fictícios e ficam em [`dados`](dados).
 - Está **atrasado** o pedido não entregue com data de entrega anterior à data de referência.
 - A data de referência dos dados é **27/12/2026**.
 
-Estas regras valem em todas as pastas. Por isso, os resultados podem ser comparados: **R$ 18.825 faturados** e **2 pedidos atrasados**.
+Estas regras valem em todas as pastas. Com os 60 pedidos carregados, o resultado esperado é o mesmo em qualquer ferramenta: **R$ 18.825 faturados** e **2 pedidos atrasados**.
 
 Para entender como cada parte funciona, leia o [guia de estudo](GUIA.md).
 

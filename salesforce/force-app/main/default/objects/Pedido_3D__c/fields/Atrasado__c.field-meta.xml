@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Atrasado__c</fullName>
+    <formula>AND(NOT(ISPICKVAL(Status__c, "Entregue")), Data_de_entrega__c &lt; TODAY())</formula>
+    <label>Atrasado</label>
+    <type>Checkbox</type>
+</CustomField>

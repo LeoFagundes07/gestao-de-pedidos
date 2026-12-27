@@ -1,0 +1,14 @@
+{
+  "name": "TemaPedidos",
+  "dataColors": [
+    "#1D4ED8",
+    "#94A3B8",
+    "#DC2626",
+    "#0F766E",
+    "#B45309",
+    "#7C3AED"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2937",
+  "tableAccent": "#1D4ED8"
+}

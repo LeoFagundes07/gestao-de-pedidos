@@ -1,0 +1,8 @@
+relationship e5352281-47d8-513f-83cc-2553d81715f2
+	fromColumn: Pedidos.Cliente
+	toColumn: Clientes.Cliente
+
+relationship 74606124-d454-58b8-bff9-1803b8cd339f
+	fromColumn: Pedidos.'Data de entrega'
+	toColumn: Calendario.Data
+

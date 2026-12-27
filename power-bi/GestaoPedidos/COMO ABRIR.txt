@@ -1,0 +1,15 @@
+PAINEL DE PEDIDOS NO POWER BI
+
+1. Extraia a pasta GestaoPedidos direto no disco C:, para ficar C:\GestaoPedidos
+2. Abra PainelPedidos.pbip no Power BI Desktop (versão recente)
+3. Clique em Atualizar agora, no aviso amarelo, ou em Página Inicial > Atualizar
+
+Se guardar em outro lugar: Página Inicial > Transformar dados > Editar parâmetros,
+e troque ArquivoExcel pelo caminho completo da planilha pedidos.xlsx.
+
+CONFERÊNCIA (sem filtros)
+Faturamento R$ 18.825 | Em aberto R$ 1.200 | Pedidos 60 | Atrasados 2 | Entregues 90%
+
+Para testar: inclua uma linha na aba Pedidos da planilha, salve, feche e atualize o painel.
+
+Para gerar um arquivo .pbix: Arquivo > Salvar como > tipo .pbix

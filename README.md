@@ -14,7 +14,7 @@ Todos os dados são fictícios e ficam em [`dados`](dados).
 |---|---|---|
 | [`painel-web`](painel-web) | Painel com filtros, gráficos e lista de atrasados. [Ver funcionando](https://portifolio-three-gray.vercel.app/painel/) | Pronto |
 | [`python-sql`](python-sql) | Banco SQLite, consultas SQL e testes automáticos | Pronto |
-| [`power-bi`](power-bi) | Consultas Power Query, modelo e medidas DAX | Base pronta, falta montar o relatório |
+| [`power-bi`](power-bi) | Painel que lê uma planilha do Excel, com modelo, medidas DAX e filtros | Montado, falta conferir no Power BI Desktop |
 | [`power-platform`](power-platform) | Lista do SharePoint, fórmulas do Power Apps e fluxo | Projeto desenhado, falta montar o aplicativo |
 | [`salesforce`](salesforce) | Objeto, campos, regra de validação, Flow, permissões e relatórios | Funcionando em um Playground com cinco pedidos e [dois relatórios](salesforce#relatórios), falta carregar todos os dados |
 | [`engenharia-de-prompt`](engenharia-de-prompt) | Prompt com critérios de aceite, casos de teste e avaliador | Base pronta, faltam os resultados dos testes |

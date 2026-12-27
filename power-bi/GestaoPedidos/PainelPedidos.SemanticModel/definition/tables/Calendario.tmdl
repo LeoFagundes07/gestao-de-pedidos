@@ -1,0 +1,62 @@
+table Calendario
+	lineageTag: ac50782e-158e-5913-9bc1-086cbfac96de
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a7dba82a-2948-546b-8f95-b197fe8224ac
+		summarizeBy: none
+		sourceColumn: Data
+		isKey
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fdfad32-dfdd-563e-bc1f-2206d034cfaf
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = User
+
+	column AnoMes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 63193115-5779-5bc1-b6a9-f60e89b8c088
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+		annotation SummarizationSetBy = User
+
+	column 'Mês'
+		dataType: string
+		lineageTag: 420eab33-3e5e-5403-9b05-ab8f78fc9373
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: AnoMes
+
+		annotation SummarizationSetBy = User
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				    Datas = List.Buffer(Pedidos[Data de entrega]),
+				    Inicio = Date.StartOfMonth(List.Min(Datas)),
+				    Fim = Date.EndOfMonth(List.Max(Datas)),
+				    Lista = List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1, 0, 0, 0)),
+				    Tabela = Table.FromList(Lista, Splitter.SplitByNothing(), type table [Data = date]),
+				    Tipo = Table.TransformColumnTypes(Tabela, {{"Data", type date}}),
+				    Ano = Table.AddColumn(Tipo, "Ano", each Date.Year([Data]), Int64.Type),
+				    AnoMes = Table.AddColumn(Ano, "AnoMes", each Date.Year([Data]) * 100 + Date.Month([Data]), Int64.Type),
+				    Mes = Table.AddColumn(AnoMes, "Mês", each Date.ToText([Data], [Format = "MMM/yy", Culture = "pt-BR"]), type text)
+				in
+				    Mes
+
+	annotation PBI_ResultType = Table
+

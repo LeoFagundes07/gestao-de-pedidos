@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "PainelPedidos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ae329857-df16-5ab2-8b06-bd574f10e122"
+  }
+}

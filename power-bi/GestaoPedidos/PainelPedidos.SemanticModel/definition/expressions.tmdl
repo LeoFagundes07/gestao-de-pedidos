@@ -1,0 +1,6 @@
+/// Caminho da planilha que serve de banco de dados
+expression ArquivoExcel = "C:\GestaoPedidos\pedidos.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0cdff9e6-49a8-5f54-bb13-6c56b22315ee
+
+	annotation PBI_ResultType = Text
+

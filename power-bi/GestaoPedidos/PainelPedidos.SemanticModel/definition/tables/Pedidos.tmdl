@@ -1,0 +1,143 @@
+table Pedidos
+	lineageTag: 11d8ffbb-3276-5ff2-9574-aa892cade654
+
+	/// Só conta pedido entregue, no mês da entrega
+	measure Faturamento = CALCULATE(SUM(Pedidos[Valor]), Pedidos[Status] = "Entregue")
+		formatString: "R$" #,0.00
+		lineageTag: d2e5db57-6204-53b6-b0a0-f98b06b44299
+
+	/// Valor dos pedidos ainda não entregues
+	measure 'Em aberto' = CALCULATE(SUM(Pedidos[Valor]), Pedidos[Status] <> "Entregue")
+		formatString: "R$" #,0.00
+		lineageTag: 493e6844-a1c8-5a77-839b-4f985285d61f
+
+	/// Quantidade de pedidos no filtro
+	measure 'Total de pedidos' = COUNTROWS(Pedidos)
+		formatString: #,0
+		lineageTag: 7fb2bce4-0e28-52e2-bb24-478952731d1d
+
+	/// Pedidos entregues
+	measure Entregues = CALCULATE([Total de pedidos], Pedidos[Situação] = "Entregue")
+		formatString: #,0
+		lineageTag: ab75261e-3671-5bc3-954d-2df756d8de7e
+
+	/// Em aberto e ainda dentro da data
+	measure 'No prazo' = CALCULATE([Total de pedidos], Pedidos[Situação] = "No prazo")
+		formatString: #,0
+		lineageTag: 3bb32a6a-8248-5784-ac03-2ddf6faf7ef6
+
+	/// Em aberto com a data de entrega vencida
+	measure Atrasados = CALCULATE([Total de pedidos], Pedidos[Situação] = "Atrasado")
+		formatString: #,0
+		lineageTag: a8f42017-cbdc-538b-b0e9-931218689774
+
+	/// Igual a Atrasados, mas mostra zero em vez de vazio
+	measure 'Pedidos atrasados' = [Atrasados] + 0
+		formatString: #,0
+		lineageTag: 766468c0-1b5d-5a9b-9671-fa8851313192
+
+	/// Entregues sobre o total de pedidos
+	measure '% entregue' = DIVIDE([Entregues], [Total de pedidos])
+		formatString: 0.0%
+		lineageTag: a65b9a1e-45b4-5dd8-86b2-ef48bf961a26
+
+	/// Faturamento por pedido entregue
+	measure 'Ticket médio' = DIVIDE([Faturamento], [Entregues])
+		formatString: "R$" #,0.00
+		lineageTag: 81029f53-fe3e-5b2d-b1be-e359040f2af3
+
+	column Pedido
+		dataType: string
+		lineageTag: 963545c8-d4db-54b7-9177-bc1154739a15
+		summarizeBy: none
+		sourceColumn: Pedido
+
+		annotation SummarizationSetBy = User
+
+	column Cliente
+		dataType: string
+		lineageTag: dba7980d-4058-50af-a142-e8683d4c2d66
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = User
+
+	column 'Descrição'
+		dataType: string
+		lineageTag: 5ea54b6b-c45c-5b05-8180-2032ccab498c
+		summarizeBy: none
+		sourceColumn: Descrição
+
+		annotation SummarizationSetBy = User
+
+	column Categoria
+		dataType: string
+		lineageTag: 7b6d3779-7a06-5558-b4b6-a2b0cfcb44c7
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = User
+
+	column Valor
+		dataType: decimal
+		formatString: "R$" #,0.00
+		lineageTag: 98a00926-d5c9-542f-99f7-f580346b1a70
+		summarizeBy: none
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = User
+
+	column 'Data do pedido'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: c6225429-8121-5457-8861-b42bcaee2f32
+		summarizeBy: none
+		sourceColumn: Data do pedido
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data de entrega'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f48e4457-4245-52b7-91b4-3a706f5e2682
+		summarizeBy: none
+		sourceColumn: Data de entrega
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: dc7f46a6-2e48-59b3-8422-066a3c521e31
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	column 'Situação'
+		dataType: string
+		lineageTag: d9b0ead6-c385-5baf-ad40-ec788545545e
+		summarizeBy: none
+		sourceColumn: Situação
+
+		annotation SummarizationSetBy = User
+
+	partition Pedidos = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(ArquivoExcel), null, true),
+				    Config = Fonte{[Item="Config", Kind="Table"]}[Data],
+				    DataReferencia = Date.From(Config{[Item="Data de referência"]}[Valor]),
+				    Tabela = Fonte{[Item="Pedidos", Kind="Table"]}[Data],
+				    SemVazias = Table.SelectRows(Tabela, each [Pedido] <> null and [Pedido] <> ""),
+				    Tipos = Table.TransformColumnTypes(SemVazias, {{"Pedido", type text}, {"Cliente", type text}, {"Descrição", type text}, {"Categoria", type text}, {"Valor", Currency.Type}, {"Data do pedido", type date}, {"Data de entrega", type date}, {"Status", type text}}),
+				    Situacao = Table.AddColumn(Tipos, "Situação", each if [Status] = "Entregue" then "Entregue" else if [Data de entrega] < DataReferencia then "Atrasado" else "No prazo", type text)
+				in
+				    Situacao
+
+	annotation PBI_ResultType = Table
+

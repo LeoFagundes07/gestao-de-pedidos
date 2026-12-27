@@ -1,0 +1,32 @@
+table Clientes
+	lineageTag: 93d3bd08-2676-54fa-a12a-2146af301186
+
+	column Cliente
+		dataType: string
+		lineageTag: e82f7f5d-58c1-5bdf-8d93-d12846ef5dea
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = User
+
+	column Cidade
+		dataType: string
+		lineageTag: 54ffe46e-59c7-56a7-98ed-978ee9b22458
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = User
+
+	partition Clientes = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(ArquivoExcel), null, true),
+				    Tabela = Fonte{[Item="Clientes", Kind="Table"]}[Data],
+				    SemVazias = Table.SelectRows(Tabela, each [Cliente] <> null and [Cliente] <> ""),
+				    Tipos = Table.TransformColumnTypes(SemVazias, {{"Cliente", type text}, {"Cidade", type text}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

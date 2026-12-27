@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "PainelPedidos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "39866ddb-ba6b-5f2d-b4d7-fff5e9ab8684"
+  }
+}

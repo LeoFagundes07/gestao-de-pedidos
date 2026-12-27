@@ -43,14 +43,15 @@ Abra `painel-web/painel.js`. Tudo passa pela função `atualizar`:
 
 ## 4. Power BI: modelo e medidas
 
-Em `power-bi`:
+Em `power-bi/GestaoPedidos`:
 
-- `pedidos.pq` e `clientes.pq` leem os arquivos e definem os tipos de cada coluna.
+- As consultas em `tables` leem a planilha `pedidos.xlsx` e definem o tipo de cada coluna.
+- A coluna **Situação** nasce na consulta: Entregue, No prazo ou Atrasado.
 - O relacionamento entre as tabelas faz o papel do `JOIN`.
 - `CALCULATE` muda o filtro antes de calcular. `Faturamento` soma só os entregues.
-- `DATEADD` busca o mês anterior, como o `LAG` no SQL.
+- A tabela `Calendario` organiza os meses e alimenta os filtros de ano e mês.
 
-**Pratique:** monte o relatório e confira se o faturamento dá R$ 18.825.
+**Pratique:** confira se o faturamento dá R$ 18.825. Depois, crie a medida do mês anterior com `DATEADD`, que faz o papel do `LAG` no SQL.
 
 ## 5. Salesforce: regra e automação
 

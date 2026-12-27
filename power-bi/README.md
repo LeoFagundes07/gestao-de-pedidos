@@ -1,25 +1,34 @@
-# Relatório no Power BI
+# Painel no Power BI
 
-Base para montar o relatório: consultas, modelo e medidas. O arquivo `.pbix` ainda não está aqui.
+Painel de pedidos que usa uma planilha do Excel como banco de dados. Ao incluir uma linha na planilha e atualizar, os números mudam.
 
-## Como montar
+**Situação:** modelo, medidas e página prontos. Falta a conferência final no Power BI Desktop e a imagem do painel.
 
-1. No Power BI Desktop, abra **Transformar dados** e crie o parâmetro de texto `PastaDados` com o caminho da pasta `dados`.
-2. Crie duas consultas nulas, **Pedidos** e **Clientes**, e cole `pedidos.pq` e `clientes.pq` no Editor Avançado.
-3. Crie a tabela `Calendario` e as medidas de `medidas.dax`.
-4. Marque `Calendario` como tabela de datas e faça os relacionamentos:
+## O que o painel mostra
 
-| De | Para | Tipo |
-|---|---|---|
-| Clientes[cliente_id] | Pedidos[cliente_id] | 1 para muitos |
-| Calendario[Date] | Pedidos[data_entrega] | 1 para muitos |
+- Faturamento, valor em aberto, total de pedidos e atrasados
+- Percentual de pedidos entregues
+- Pedidos por mês, categoria e cidade, separados em entregues, no prazo e atrasados
+- Faturamento por cliente e lista dos pedidos em aberto
+- Filtros de ano, mês, situação, categoria e cliente
+
+## Como abrir
+
+1. Baixe o repositório e copie a pasta `GestaoPedidos` para `C:\GestaoPedidos`.
+2. Abra `PainelPedidos.pbip` no Power BI Desktop.
+3. Clique em **Atualizar**.
+
+Para usar outra pasta, vá em **Transformar dados > Editar parâmetros** e altere `ArquivoExcel`.
+
+## Como está organizado
+
+| Parte | Onde |
+|---|---|
+| Banco de dados | [`pedidos.xlsx`](GestaoPedidos/pedidos.xlsx), abas Pedidos, Clientes e Configuração |
+| Consultas e medidas | [`tables`](GestaoPedidos/PainelPedidos.SemanticModel/definition/tables) |
+| Relacionamentos | [`relationships.tmdl`](GestaoPedidos/PainelPedidos.SemanticModel/definition/relationships.tmdl) |
+| Página do painel | [`resumo`](GestaoPedidos/PainelPedidos.Report/definition/pages/resumo) |
 
 ## Conferência
 
-Sem filtros, **Faturamento** deve dar **R$ 18.825** e **Pedidos atrasados**, **2**, iguais ao resultado do [projeto em SQL](../python-sql).
-
-## Próximos passos
-
-- [ ] Página de resumo: faturamento, valor em aberto, atrasados e evolução mensal
-- [ ] Página de clientes: participação e ticket médio
-- [ ] Publicar o `.pbix` e as telas nesta pasta
+Sem filtros, **Faturamento** deve dar **R$ 18.825** e **Atrasados**, **2**, iguais ao resultado do [projeto em SQL](../python-sql).
